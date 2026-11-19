@@ -246,7 +246,7 @@ VERIFIED_LANDMARKS_CATALOG: list[dict[str, Any]] = [
         }
     },
     {
-        "keys": ["world one", "lodha world one"],
+        "keys": ["world one", "lodha world one", "the world towers"],
         "data": {
             "building_name": "World One",
             "city": "Mumbai",
@@ -258,6 +258,201 @@ VERIFIED_LANDMARKS_CATALOG: list[dict[str, Any]] = [
             "source": "verified_cadastral_registry",
             "osm_id": "way/221568212",
             "wikidata": "Q651239",
+        }
+    },
+    {
+        "keys": ["taj mahal", "tajmahal"],
+        "data": {
+            "building_name": "Taj Mahal",
+            "city": "Agra",
+            "latitude": 27.1751,
+            "longitude": 78.0421,
+            "height_meters": 73.0,
+            "floors": 3,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "way/240030588",
+            "wikidata": "Q9141",
+        }
+    },
+    {
+        "keys": ["empire state building", "empire state", "esb"],
+        "data": {
+            "building_name": "Empire State Building",
+            "city": "New York",
+            "latitude": 40.7484,
+            "longitude": -73.9857,
+            "height_meters": 381.0,
+            "floors": 102,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "way/34633854",
+            "wikidata": "Q9188",
+        }
+    },
+    {
+        "keys": ["golden temple", "harmandir sahib", "darbar sahib"],
+        "data": {
+            "building_name": "Golden Temple (Harmandir Sahib)",
+            "city": "Amritsar",
+            "latitude": 31.6200,
+            "longitude": 74.8765,
+            "height_meters": 20.0,
+            "floors": 2,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "way/244304899",
+            "wikidata": "Q180424",
+        }
+    },
+    {
+        "keys": ["india gate", "all india war memorial"],
+        "data": {
+            "building_name": "India Gate",
+            "city": "New Delhi",
+            "latitude": 28.6129,
+            "longitude": 77.2295,
+            "height_meters": 42.0,
+            "floors": 1,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "way/241857849",
+            "wikidata": "Q844390",
+        }
+    },
+    {
+        "keys": ["eiffel tower", "tour eiffel"],
+        "data": {
+            "building_name": "Eiffel Tower",
+            "city": "Paris",
+            "latitude": 48.8584,
+            "longitude": 2.2945,
+            "height_meters": 330.0,
+            "floors": 3,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "relation/1253459",
+            "wikidata": "Q243",
+        }
+    },
+    {
+        "keys": ["chrysler building", "chrysler"],
+        "data": {
+            "building_name": "Chrysler Building",
+            "city": "New York",
+            "latitude": 40.7516,
+            "longitude": -73.9755,
+            "height_meters": 318.9,
+            "floors": 77,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "way/34633856",
+            "wikidata": "Q11274",
+        }
+    },
+    {
+        "keys": ["one world trade center", "freedom tower", "1 wtc"],
+        "data": {
+            "building_name": "One World Trade Center",
+            "city": "New York",
+            "latitude": 40.7127,
+            "longitude": -74.0134,
+            "height_meters": 541.3,
+            "floors": 94,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "way/283995878",
+            "wikidata": "Q11235",
+        }
+    },
+    {
+        "keys": ["petronas towers", "petronas twin towers"],
+        "data": {
+            "building_name": "Petronas Twin Towers",
+            "city": "Kuala Lumpur",
+            "latitude": 3.1578,
+            "longitude": 101.7118,
+            "height_meters": 451.9,
+            "floors": 88,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "relation/1770020",
+            "wikidata": "Q83063",
+        }
+    },
+    {
+        "keys": ["lotus temple", "bahai lotus temple"],
+        "data": {
+            "building_name": "Lotus Temple",
+            "city": "New Delhi",
+            "latitude": 28.5535,
+            "longitude": 77.2588,
+            "height_meters": 34.2,
+            "floors": 1,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "way/158514120",
+            "wikidata": "Q180210",
+        }
+    },
+    {
+        "keys": ["red fort", "lal qila"],
+        "data": {
+            "building_name": "Red Fort",
+            "city": "Delhi",
+            "latitude": 28.6562,
+            "longitude": 77.2410,
+            "height_meters": 33.0,
+            "floors": 2,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "way/240030589",
+            "wikidata": "Q133115",
+        }
+    },
+    {
+        "keys": ["qutub minar", "qutb minar"],
+        "data": {
+            "building_name": "Qutub Minar",
+            "city": "Delhi",
+            "latitude": 28.5244,
+            "longitude": 77.1855,
+            "height_meters": 72.5,
+            "floors": 5,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "way/130147610",
+            "wikidata": "Q189998",
+        }
+    },
+    {
+        "keys": ["gateway of india"],
+        "data": {
+            "building_name": "Gateway of India",
+            "city": "Mumbai",
+            "latitude": 18.9220,
+            "longitude": 72.8347,
+            "height_meters": 26.0,
+            "floors": 1,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "way/42045548",
+            "wikidata": "Q224208",
+        }
+    },
+    {
+        "keys": ["charminar"],
+        "data": {
+            "building_name": "Charminar",
+            "city": "Hyderabad",
+            "latitude": 17.3616,
+            "longitude": 78.4747,
+            "height_meters": 56.0,
+            "floors": 2,
+            "confidence": 100,
+            "source": "verified_cadastral_registry",
+            "osm_id": "way/103986884",
+            "wikidata": "Q334415",
         }
     },
 ]

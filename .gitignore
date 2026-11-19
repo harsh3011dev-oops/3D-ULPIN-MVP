@@ -49,3 +49,6 @@ Portfolio/
 *.ppt
 *.docx
 *.doc
+*.pt
+weights/
+ml_training/

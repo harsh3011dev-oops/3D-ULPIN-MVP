@@ -206,16 +206,45 @@ function getUnifiedSingleMaterial(
     combined.includes('cornice') ||
     combined.includes('balcony') ||
     combined.includes('kalash') ||
-    combined.includes('mast');
+    combined.includes('mast') ||
+    combined.includes('mullion') ||
+    combined.includes('fin') ||
+    combined.includes('parapet') ||
+    combined.includes('stainless') ||
+    combined.includes('louver');
+
+  const isWater =
+    combined.includes('water') ||
+    combined.includes('fountain') ||
+    combined.includes('pool');
+
+  const isBeacon =
+    combined.includes('beacon') ||
+    combined.includes('warning');
+
+  if (isBeacon) {
+    return new THREE.MeshBasicMaterial({
+      color: 0xff0040,
+      wireframe,
+    });
+  }
+
+  if (isWater) {
+    return new THREE.MeshStandardMaterial({
+      color: 0x0284c7,
+      roughness: 0.15,
+      metalness: 0.35,
+      transparent: true,
+      opacity: 0.85,
+      wireframe,
+    });
+  }
 
   if (isGlass) {
-    return new THREE.MeshPhysicalMaterial({
-      color: 0x93c5fd,
-      roughness: 0.1,
-      metalness: 0.05,
-      transmission: 0.85,
-      transparent: true,
-      opacity: 0.55,
+    return new THREE.MeshStandardMaterial({
+      color: 0xc4cbd5, // Authentic architectural silver-grey metallic curtain wall (not electric blue)
+      roughness: 0.25,
+      metalness: 0.65,
       wireframe,
     });
   }
@@ -365,32 +394,219 @@ function getSkyscraperTierScale(progress: number, isBurj: boolean): number {
 
 /**
  * Procedural Source Materials Generator:
- * Uses available genuine OSM tags (building:colour, roof:colour, building:material, roof:material).
- * If tags are unavailable, falls back to neutral cool grey (never invents landmark colors).
+ * Comprehensive architectural knowledge engine that resolves authentic real-world materials,
+ * true landmark colors, PBR roughness/metalness, roof finishes, and ornamental accents.
  */
 function createArchitecturalMaterials(building: Building, wireframe: boolean) {
+  const name = (building.building_name || '').toLowerCase();
+  const address = ((building as any).address || '').toLowerCase();
+  const ulpin = (building.ulpin || '').toLowerCase();
+  const combined = `${name} ${address} ${ulpin}`;
+
   const rawTags = (building as any).raw_tags || building.raw_osm_data?.tags || {};
   const matTag = (rawTags['building:material'] || building.assessment?.building_material || building.building_material || '').toLowerCase();
   const colorTag = (rawTags['building:colour'] || building.building_color || '').toLowerCase();
   const roofMatTag = (rawTags['roof:material'] || building.roof?.material || '').toLowerCase();
   const roofColorTag = (rawTags['roof:colour'] || building.roof?.color || '').toLowerCase();
 
-  let wallColor = 0xcbd5e1; // Default neutral cool grey / light stone (#CBD5E1)
-  let roughness = 0.70;
-  let metalness = 0.05;
+  let wallColor = 0xcbd5e1; // Default neutral cool stone
+  let roughness = 0.65;
+  let metalness = 0.10;
+  let roofColor = 0x64748b; // Neutral slate grey
+  let roofRoughness = 0.60;
+  let roofMetalness = 0.15;
+  let podiumColor = 0x94a3b8;
+  let trimColor = 0xe2e8f0;
+  let goldAccentColor = 0xf59e0b;
+  let isHistoric = false;
 
-  const isBurj = (building.building_name || '').toLowerCase().includes('burj') || 
-                 (building.ulpin || '').toLowerCase().includes('burj');
-  if (isBurj) {
-    wallColor = 0xd0e3ff; // Bright reflective silver/ice-blue glass curtain
+  // ── 1. FAMOUS WORLD & INDIAN LANDMARKS KNOWLEDGE ENGINE ──
+  if (combined.includes('taj mahal') || combined.includes('tajmahal')) {
+    wallColor = 0xf8fafc; // Pristine Makrana white marble
+    roughness = 0.20;
+    metalness = 0.08;
+    roofColor = 0xffffff; // White marble onion dome
+    roofRoughness = 0.16;
+    roofMetalness = 0.10;
+    goldAccentColor = 0xf59e0b; // Gilded 24K gold kalash finial
+    podiumColor = 0x991b1b; // Mughal red sandstone plinth
+    trimColor = 0xf1f5f9;
+    isHistoric = true;
+  } else if (combined.includes('golden temple') || combined.includes('harmandir') || combined.includes('darbar sahib')) {
+    wallColor = 0xf59e0b; // Gilded 24K pure gold leaf
+    roughness = 0.12;
+    metalness = 0.95;
+    roofColor = 0xfbbf24; // Gilded dome
+    roofRoughness = 0.10;
+    roofMetalness = 0.98;
+    podiumColor = 0xf8fafc; // Makrana marble parikrama
+    goldAccentColor = 0xfbbf24;
+    trimColor = 0xffffff;
+    isHistoric = true;
+  } else if (combined.includes('red fort') || combined.includes('lal qila') || combined.includes('agra fort') || combined.includes('fatehpur sikri')) {
+    wallColor = 0x991b1b; // Historic Mughal red sandstone
+    roughness = 0.78;
+    metalness = 0.04;
+    roofColor = 0xf8fafc; // White marble chhatris & domes
+    roofRoughness = 0.35;
+    roofMetalness = 0.08;
+    podiumColor = 0x7f1d1d;
+    trimColor = 0xb91c1c;
+    isHistoric = true;
+  } else if (combined.includes('qutub minar') || combined.includes('qutb minar')) {
+    wallColor = 0x881337; // Fluted red sandstone & marble ribs
+    roughness = 0.80;
+    metalness = 0.04;
+    roofColor = 0xf8fafc;
+    trimColor = 0x991b1b;
+    podiumColor = 0x7f1d1d;
+    isHistoric = true;
+  } else if (combined.includes('india gate')) {
+    wallColor = 0xc27845; // Bharatpur pale red & yellow sandstone
+    roughness = 0.75;
+    metalness = 0.05;
+    roofColor = 0x991b1b;
+    trimColor = 0xa85517;
+    podiumColor = 0x78350f;
+    isHistoric = true;
+  } else if (combined.includes('gateway of india')) {
+    wallColor = 0xb58c58; // Indo-Saracenic yellow basalt
+    roughness = 0.78;
+    metalness = 0.05;
+    roofColor = 0x9c7444;
+    trimColor = 0x8c6436;
+    podiumColor = 0x64748b;
+    isHistoric = true;
+  } else if (combined.includes('charminar')) {
+    wallColor = 0xc7ab88; // Granite & caelum stucco
+    roughness = 0.72;
+    metalness = 0.05;
+    roofColor = 0xd8c2a4;
+    trimColor = 0xb89874;
+    podiumColor = 0x94a3b8;
+    isHistoric = true;
+  } else if (combined.includes('lotus temple')) {
+    wallColor = 0xffffff; // Greek Penteli white marble
     roughness = 0.18;
-    metalness = 0.60;
-  } else if (colorTag.startsWith('#')) {
+    metalness = 0.08;
+    roofColor = 0xf8fafc;
+    trimColor = 0xe2e8f0;
+    podiumColor = 0x0284c7; // Turquoise pool surrounds
+    isHistoric = true;
+  } else if (combined.includes('burj')) {
+    wallColor = 0xa3acb8; // Authentic cool silver-grey architectural curtain wall (Guardian SunGuard)
+    roughness = 0.32;     // Solid metallic architectural sheen, NOT transparent or cyan
+    metalness = 0.45;     // Clean aluminum/steel reflective coating
+    roofColor = 0xe2e8f0; // Telescopic stainless steel architectural spire reaching 828m
+    roofRoughness = 0.20;
+    roofMetalness = 0.85;
+    trimColor = 0xf8fafc; // Bright polished 316L stainless steel vertical mullion fins
+    podiumColor = 0x94a3b8;
+  } else if (combined.includes('world one') || combined.includes('world towers')) {
+    wallColor = 0x5b708b; // Ocean slate reflective curtain wall
+    roughness = 0.08;
+    metalness = 0.86;
+    trimColor = 0xf8fafc; // Wrap-around continuous white balconies
+    roofColor = 0xf1f5f9; // Sculpted crest crown
+    podiumColor = 0x94a3b8;
+  } else if (combined.includes('willis') || combined.includes('sears')) {
+    wallColor = 0x1c1e22; // Dark anodized bronze aluminum framing
+    roughness = 0.32;
+    metalness = 0.82;
+    roofColor = 0x475569;
+    trimColor = 0x334155; // Bronze glass
+    podiumColor = 0x64748b;
+  } else if (combined.includes('empire state')) {
+    wallColor = 0xd6d3d1; // Indiana limestone
+    roughness = 0.65;
+    metalness = 0.12;
+    trimColor = 0xf1f5f9; // Aluminum and stainless trims
+    roofColor = 0xe2e8f0; // Mooring mast broadcast spire
+    roofMetalness = 0.92;
+  } else if (combined.includes('chrysler')) {
+    wallColor = 0xd4d4d8;
+    roughness = 0.55;
+    metalness = 0.18;
+    roofColor = 0xf8fafc; // Sunburst Nirosta stainless steel
+    roofRoughness = 0.10;
+    roofMetalness = 0.96;
+    trimColor = 0xffffff;
+  } else if (combined.includes('one world trade') || combined.includes('freedom tower')) {
+    wallColor = 0x60a5fa; // Prismatic reflective blue glass
+    roughness = 0.08;
+    metalness = 0.90;
+    roofColor = 0xf1f5f9; // 124m broadcast spire
+    roofMetalness = 0.95;
+    trimColor = 0xffffff;
+  } else if (combined.includes('petronas')) {
+    wallColor = 0x93c5fd; // Stainless steel & greenish sky glass
+    roughness = 0.12;
+    metalness = 0.90;
+    roofColor = 0xf8fafc; // Dual stainless pinnacles
+    roofMetalness = 0.95;
+    trimColor = 0xffffff;
+  } else if (combined.includes('taipei 101')) {
+    wallColor = 0x6ee7b7; // Pale green-tinted double-pane glass
+    roughness = 0.14;
+    metalness = 0.72;
+    goldAccentColor = 0xf59e0b; // Gold ruyi motifs
+    roofColor = 0xa7f3d0;
+  } else if (combined.includes('eiffel')) {
+    wallColor = 0x785338; // Puddle iron bronze
+    roughness = 0.58;
+    metalness = 0.72;
+    roofColor = 0x5c3d26;
+    trimColor = 0x452a18;
+  }
+  // ── 2. ARCHITECTURAL TYPOLOGY & STYLE RECOGNITION ──
+  else if (combined.includes('temple') || combined.includes('mandir')) {
+    wallColor = 0xe59866; // Warm Nagara sandstone
+    roughness = 0.68;
+    metalness = 0.08;
+    roofColor = 0xd35400; // Deep carved stone shikhara
+    goldAccentColor = 0xf59e0b; // Kalash gold finial
+    trimColor = 0xf8fafc;
+    isHistoric = true;
+  } else if (combined.includes('mosque') || combined.includes('masjid')) {
+    wallColor = 0xf8fafc; // White stone & marble
+    roughness = 0.35;
+    metalness = 0.08;
+    roofColor = 0x059669; // Green or white Islamic dome
+    goldAccentColor = 0xf59e0b; // Crescent finial
+    isHistoric = true;
+  } else if (combined.includes('church') || combined.includes('cathedral') || combined.includes('basilica')) {
+    wallColor = 0xd4cbbe; // Historic ashlar limestone
+    roughness = 0.75;
+    metalness = 0.05;
+    roofColor = 0x334155; // Weathered slate roof
+    roofMetalness = 0.30;
+    isHistoric = true;
+  } else if (combined.includes('fort') || combined.includes('castle') || combined.includes('palace') || combined.includes('citadel')) {
+    wallColor = 0xb45309; // Heritage fortification stone
+    roughness = 0.82;
+    metalness = 0.04;
+    roofColor = 0x78350f;
+    isHistoric = true;
+  } else if (
+    combined.includes('tower') || combined.includes('center') || combined.includes('centre') ||
+    combined.includes('plaza') || combined.includes('heights') || combined.includes('skyscraper') ||
+    (building.height_meters || building.height || 0) > 80 || (building.floor_count || 0) > 20
+  ) {
+    // Modern High-Rise / Skyscraper Glass Curtain Wall
+    wallColor = 0x60a5fa; // Reflective sky-blue curtain glass
+    roughness = 0.10;
+    metalness = 0.85;
+    roofColor = 0xf1f5f9; // Architectural steel crown/spire
+    roofMetalness = 0.90;
+    trimColor = 0xffffff;
+  }
+  // ── 3. DIRECT OSM COLOR & MATERIAL TAGS ──
+  else if (colorTag.startsWith('#')) {
     const parsed = parseInt(colorTag.replace('#', ''), 16);
     if (!isNaN(parsed)) wallColor = parsed;
   } else if (colorTag === 'white' || colorTag.includes('marble')) {
     wallColor = 0xf8fafc;
-    roughness = 0.40;
+    roughness = 0.30;
   } else if (colorTag === 'red' || colorTag.includes('brick')) {
     wallColor = 0x9a3412;
     roughness = 0.80;
@@ -401,11 +617,16 @@ function createArchitecturalMaterials(building: Building, wireframe: boolean) {
   }
 
   if (matTag.includes('glass')) {
-    roughness = 0.15;
-    metalness = 0.40;
+    roughness = 0.10;
+    metalness = 0.85;
   } else if (matTag.includes('metal')) {
-    roughness = 0.30;
-    metalness = 0.80;
+    roughness = 0.25;
+    metalness = 0.88;
+  }
+
+  if (roofColorTag.startsWith('#')) {
+    const parsed = parseInt(roofColorTag.replace('#', ''), 16);
+    if (!isNaN(parsed)) roofColor = parsed;
   }
 
   const wallMaterial = new THREE.MeshStandardMaterial({
@@ -416,30 +637,11 @@ function createArchitecturalMaterials(building: Building, wireframe: boolean) {
   });
 
   const podiumMaterial = new THREE.MeshStandardMaterial({
-    color: 0x94a3b8,
-    roughness: 0.80,
-    metalness: 0.05,
+    color: podiumColor,
+    roughness: 0.75,
+    metalness: 0.08,
     wireframe,
   });
-
-  let roofColor = 0x64748b; // Neutral slate grey
-  let roofRoughness = 0.65;
-  let roofMetalness = 0.10;
-
-  if (roofColorTag.startsWith('#')) {
-    const parsed = parseInt(roofColorTag.replace('#', ''), 16);
-    if (!isNaN(parsed)) roofColor = parsed;
-  } else if (roofColorTag === 'white') {
-    roofColor = 0xf8fafc;
-  } else if (roofColorTag === 'red' || roofColorTag.includes('terracotta')) {
-    roofColor = 0x9a3412;
-  } else if (roofColorTag === 'grey' || roofColorTag === 'gray') {
-    roofColor = 0x64748b;
-  }
-
-  if (roofMatTag.includes('metal') || roofMatTag.includes('copper')) {
-    roofMetalness = 0.75;
-  }
 
   const roofMaterial = new THREE.MeshStandardMaterial({
     color: roofColor,
@@ -449,16 +651,16 @@ function createArchitecturalMaterials(building: Building, wireframe: boolean) {
   });
 
   const goldAccentMat = new THREE.MeshStandardMaterial({
-    color: 0x94a3b8,
-    metalness: 0.20,
-    roughness: 0.50,
+    color: goldAccentColor,
+    metalness: 0.92,
+    roughness: 0.15,
     wireframe,
   });
 
   const trimMaterial = new THREE.MeshStandardMaterial({
-    color: 0x94a3b8,
-    roughness: 0.50,
-    metalness: 0.15,
+    color: trimColor,
+    roughness: 0.25,
+    metalness: 0.80,
     wireframe,
   });
 
@@ -475,7 +677,7 @@ function createArchitecturalMaterials(building: Building, wireframe: boolean) {
     goldAccentMat,
     trimMaterial,
     edgeMaterial,
-    isHistoric: false,
+    isHistoric,
   };
 }
 
@@ -1794,8 +1996,9 @@ export default function MapThreeJS({
   const selectedFloorRef = useRef(selectedFloor);
   selectedFloorRef.current = selectedFloor;
 
-  const [materialMode, setMaterialMode] = useState<ThreeMaterialMode>('UNIFIED');
-  const materialModeRef = useRef<ThreeMaterialMode>('UNIFIED');
+  const customModelConfig = useMemo(() => findCustomModel(building), [building]);
+  const [materialMode, setMaterialMode] = useState<ThreeMaterialMode>('SOURCE');
+  const materialModeRef = useRef<ThreeMaterialMode>('SOURCE');
   materialModeRef.current = materialMode;
 
   const [autoRotate, setAutoRotate] = useState(false);
@@ -1806,7 +2009,6 @@ export default function MapThreeJS({
   const [activeLod, setActiveLod] = useState<LODLevel>('MEDIUM');
   const [showDebugHud, setShowDebugHud] = useState(false);
 
-  const customModelConfig = useMemo(() => findCustomModel(building), [building]);
   const campus = customModelConfig?.campus;
   const campusRef = useRef<CampusMetadata | null | undefined>(campus);
   campusRef.current = campus;
@@ -2020,12 +2222,12 @@ export default function MapThreeJS({
       const envCtx = envCanvas.getContext('2d');
       if (envCtx) {
         const grad = envCtx.createLinearGradient(0, 0, 0, 256);
-        grad.addColorStop(0.0, '#1e293b'); // Bright sky zenith
-        grad.addColorStop(0.35, '#334155'); // Soft slate sky
-        grad.addColorStop(0.60, '#38bdf8'); // Horizon atmospheric cyan glow
-        grad.addColorStop(0.72, '#f59e0b'); // Warm sunset horizon accent
-        grad.addColorStop(0.85, '#1e293b'); // Urban plinth reflection
-        grad.addColorStop(1.0, '#0f172a'); // Ground
+        grad.addColorStop(0.0, '#334155'); // Neutral slate sky zenith
+        grad.addColorStop(0.35, '#64748b'); // Natural cool daylight upper sky
+        grad.addColorStop(0.55, '#cbd5e1'); // Crisp silver daylight horizon (NO cyan)
+        grad.addColorStop(0.70, '#f1f5f9'); // Clean sunlight horizon reflection
+        grad.addColorStop(0.85, '#94a3b8'); // Balanced neutral urban bounce
+        grad.addColorStop(1.0, '#1e293b'); // Architectural plinth base
         envCtx.fillStyle = grad;
         envCtx.fillRect(0, 0, 512, 256);
       }
@@ -2049,17 +2251,17 @@ export default function MapThreeJS({
     controlsRef.current = controls;
     camera.lookAt(0, targetY, 0);
 
-    // Multi-Point Studio & Architectural Lighting (Bright, crisp visibility at all distances)
+    // Multi-Point Studio & Architectural Lighting (Photorealistic, true-to-life architectural lighting)
     // 1. Base Ambient Light (ensures shadow sides never go pitch black)
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
     scene.add(ambientLight);
 
-    // 2. Hemisphere Sky/Ground Light
-    const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x334155, 1.4);
+    // 2. Hemisphere Sky/Ground Light (Natural sky silver-white + slate ground bounce)
+    const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x475569, 1.2);
     scene.add(hemiLight);
 
-    // 3. Primary Directional Sunlight
-    const sunLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    // 3. Primary Directional Sunlight (Crisp natural daylight)
+    const sunLight = new THREE.DirectionalLight(0xfffbf5, 2.2);
     sunLight.position.set(400, 800, 300);
     sunLight.target.position.set(0, targetY, 0);
     scene.add(sunLight.target);
@@ -2077,13 +2279,13 @@ export default function MapThreeJS({
     sunLight.shadow.camera.bottom = -d;
     scene.add(sunLight);
     
-    // 4. Secondary Fill Directional Light (Atmospheric cyan fill)
-    const fillLight = new THREE.DirectionalLight(0x38bdf8, 1.1);
+    // 4. Secondary Fill Directional Light (Neutral silver-grey daylight fill, NOT cyan)
+    const fillLight = new THREE.DirectionalLight(0xe2e8f0, 0.85);
     fillLight.position.set(-400, 400, -300);
     scene.add(fillLight);
 
-    // 5. Tertiary Rim Light (Enhances silhouette and building edges when zoomed out)
-    const rimLight = new THREE.DirectionalLight(0xa5b4fc, 0.9);
+    // 5. Tertiary Rim Light (Clean silver-white edge highlight)
+    const rimLight = new THREE.DirectionalLight(0xf8fafc, 0.65);
     rimLight.position.set(0, 600, -600);
     scene.add(rimLight);
 
@@ -2508,8 +2710,11 @@ export default function MapThreeJS({
           visualBuildingGroup.visible = true;
           exteriorMeshesRef.current = customResult.meshes;
 
-          // Register original materials and apply active material mode (Unified Cadastral default)
-          registerAndApplyMaterials(visualBuildingGroup, materialModeRef.current, wireframeMode);
+          // Register original materials and default custom architectural models to SOURCE for photo-realism
+          const activeMode = customModelConfig ? 'SOURCE' : materialModeRef.current;
+          materialModeRef.current = activeMode;
+          setMaterialMode(activeMode);
+          registerAndApplyMaterials(visualBuildingGroup, activeMode, wireframeMode);
 
           // Auto-frame camera and OrbitControls using the loaded model bounding box
           const bBox = customResult.boundingBox;
