@@ -1,8 +1,30 @@
 import axios from 'axios';
 import { AutoDetectBuildingPayload, AutoDetectBuildingResult, Building, CreateBuildingPayload, JobStatus, JobStatusResponse, SpatialValidation, ValidationResult, SocietyProcessRequest, SocietyProcessResponse } from '../types';
 
-const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
-const BASE_URL = rawBaseUrl.replace(/\/+$/, '');
+const RENDER_BACKEND_URL = 'https://threed-ulpin-backend-v9ur.onrender.com/api';
+
+/**
+ * Resolve API base URL for local dev vs deployed Vercel production.
+ * Automatically routes deployed builds away from offline ngrok tunnels or localhost.
+ */
+export function resolveApiBaseUrl(): string {
+  const envUrl = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+  const isLocalHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+  if (isLocalHost) {
+    return envUrl || 'http://localhost:8000/api';
+  }
+
+  if (!envUrl || envUrl.includes('ngrok') || envUrl.includes('localhost') || envUrl.includes('127.0.0.1')) {
+    return RENDER_BACKEND_URL;
+  }
+
+  return envUrl;
+}
+
+const BASE_URL = resolveApiBaseUrl();
 
 const apiClient = axios.create({
   baseURL: BASE_URL,
