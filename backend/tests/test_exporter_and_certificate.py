@@ -72,5 +72,5 @@ def test_certificate_html_generator():
     html = generate_3d_ulpin_certificate_html(b_data, u_data)
     assert "3D ULPIN Title Certificate" in html
     assert "DEL-2024-001-F04-U02-77212863" in html
-    assert "DILRMP" in html
+    assert "3D ULPIN Cadastral Registry" in html
     assert "ISO 19152 LADM" in html

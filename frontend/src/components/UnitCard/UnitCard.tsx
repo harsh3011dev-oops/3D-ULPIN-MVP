@@ -151,12 +151,12 @@ export default function UnitCard({ unit, building }: UnitCardProps) {
           </div>
         </div>
 
-        {/* Action Footer: Opens Full Official Government Title Deed Modal */}
+        {/* Action Footer: Opens Digital 3D Title Deed Modal */}
         <button
           type="button"
           className="btn-certificate btn-primary"
           onClick={() => setShowCertModal(true)}
-          title="Open Official Digital 3D Land Title Deed & Certificate"
+          title="Open Digital 3D Land Title Deed & Certificate"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
         >
           <FileText size={16} />
@@ -164,7 +164,7 @@ export default function UnitCard({ unit, building }: UnitCardProps) {
         </button>
       </div>
 
-      {/* Render Official Certificate Modal */}
+      {/* Render Certificate Modal */}
       {showCertModal && (
         <CertificateModal
           unit={unit}

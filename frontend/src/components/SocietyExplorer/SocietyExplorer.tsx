@@ -142,7 +142,7 @@ async function fetchRealBuildingsFromOSM(
     else if (bt === 'hotel') typeLabel = 'Hotel';
     else if (bt === 'dormitory' || bt === 'hostel') typeLabel = 'Hostel';
     else if (bt === 'sports_centre' || bt === 'stadium') typeLabel = 'Sports';
-    else if (bt === 'civic' || bt === 'government') typeLabel = 'Government';
+    else if (bt === 'civic' || bt === 'government') typeLabel = 'Civic / Public';
     else if (bt === 'yes' && tags['amenity']) typeLabel = tags['amenity'].charAt(0).toUpperCase() + tags['amenity'].slice(1);
 
     // Estimate units per floor from building type

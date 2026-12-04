@@ -64,7 +64,7 @@ export default function CertificateModal({ unit, building, onClose }: Certificat
         z_max: zMax,
         volume_m3: parseFloat(volumeM3),
         area_sqm: areaSqm,
-        owner: unit.owner || 'Government Cadastral Registry',
+        owner: unit.owner || '3D ULPIN Spatial Registry',
         cadastre_standard: 'ISO 19152 LADM 3D',
         issued_date: new Date().toISOString()
       },
@@ -112,19 +112,19 @@ export default function CertificateModal({ unit, building, onClose }: Certificat
         <div className="cert-document-scroll" ref={printRef}>
           <div className="cert-paper">
             
-            {/* Government Seal & Official Header */}
+            {/* Registry Seal & Header */}
             <header className="cert-header">
               <div className="gov-seal">
                 <div className="seal-emblem">🏛️</div>
                 <div className="seal-text">
-                  <h3>GOVERNMENT OF INDIA</h3>
-                  <h4>DEPARTMENT OF LAND RESOURCES (DoLR)</h4>
-                  <h5>BHU-AADHAAR • 3D VOLUMETRIC CADASTRAL REGISTRY</h5>
+                  <h3>3D ULPIN SPATIAL ENGINE</h3>
+                  <h4>3D VOLUMETRIC PROPERTY REGISTRY</h4>
+                  <h5>ISO 19152 LADM • SPATIAL CADASTRE</h5>
                 </div>
               </div>
               <div className="cert-status-badge">
                 <ShieldCheck size={18} />
-                <span>OFFICIALLY REGISTERED</span>
+                <span>VERIFIED RECORD</span>
               </div>
             </header>
 
@@ -160,7 +160,7 @@ export default function CertificateModal({ unit, building, onClose }: Certificat
                 </div>
                 <div className="meta-group">
                   <span className="meta-label">REGISTERED TITLE HOLDER</span>
-                  <span className="meta-val owner-val font-semibold">{unit.owner || 'Government of NCT of Delhi / Registered Private Owner'}</span>
+                  <span className="meta-val owner-val font-semibold">{unit.owner || 'Registered Property Owner'}</span>
                 </div>
                 <div className="meta-group">
                   <span className="meta-label">PRIMARY USAGE CATEGORY</span>
@@ -261,7 +261,7 @@ export default function CertificateModal({ unit, building, onClose }: Certificat
             <div className="cert-compliance-box">
               <div className="compliance-heading">
                 <CheckCircle size={14} className="text-emerald-600" />
-                <span>INSTITUTIONAL VALIDATION & STATUTORY ENDORSEMENT</span>
+                <span>SPATIAL VALIDATION & TECHNICAL COMPLIANCE</span>
               </div>
               <p>
                 This Digital Title Deed is generated through the <strong>3D ULPIN Spatial Engine</strong> in compliance with 
@@ -279,13 +279,13 @@ export default function CertificateModal({ unit, building, onClose }: Certificat
                     <small>CORS-RTK Differential Network</small>
                   </div>
                 </div>
-                <span className="sig-title">Digital Cadastral Officer</span>
-                <span className="sig-sub">Land Administration Authority</span>
+                <span className="sig-title">Spatial Cadastre Verifier</span>
+                <span className="sig-sub">3D ULPIN Spatial Engine</span>
               </div>
 
               <div className="sig-center-emblem">
                 <div className="emboss-seal">
-                  <span>BHU-AADHAAR</span>
+                  <span>3D ULPIN</span>
                   <strong>3D CERTIFIED</strong>
                   <small>ISO 19152</small>
                 </div>
@@ -298,8 +298,8 @@ export default function CertificateModal({ unit, building, onClose }: Certificat
                     <small>{new Date().toLocaleDateString('en-GB')}</small>
                   </div>
                 </div>
-                <span className="sig-title">Registrar of Titles</span>
-                <span className="sig-sub">Urban Property Governance</span>
+                <span className="sig-title">Volumetric Record</span>
+                <span className="sig-sub">3D Spatial Indexing</span>
               </div>
             </footer>
 

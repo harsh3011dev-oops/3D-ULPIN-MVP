@@ -48,11 +48,11 @@ export const DEMO_STEPS: DemoStep[] = [
   },
   {
     id: 4,
-    title: 'Government 3D Land Title Certificate',
+    title: 'Digital 3D Land Title Certificate',
     badge: 'STAGE 4: TITLE DEED',
     icon: <FileText size={14} />,
     narrative: 'A standardized, digitally signed 3D Land Title Deed with QR authentication and exact volumetric spatial extents (m³) ready for legal registration and property taxation.',
-    keyMetric: 'Bhu-Aadhaar 3D Deed with Cryptographic QR',
+    keyMetric: '3D ULPIN Deed with Cryptographic QR',
   },
 ];
 

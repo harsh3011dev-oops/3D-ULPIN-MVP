@@ -1,8 +1,8 @@
 """
 backend/services/certificate_generator.py
-Official 3D ULPIN Title Certificate & Land Registry Generator Service.
+3D ULPIN Title Certificate & Land Registry Generator Service.
 
-Generates ISO 19152 LADM & DILRMP compliant 3D Strata Title Certificates (HTML / Printable PDF format)
+Generates ISO 19152 LADM compliant 3D Strata Title Certificates (HTML / Printable PDF format)
 featuring 3D ULPIN, QR Code verification, vertical elevation profiles (z_min, z_max), and geodetic bounds.
 """
 
@@ -19,7 +19,7 @@ def generate_3d_ulpin_certificate_html(
     verification_url_base: str = "http://localhost:8000/api/v1/validation"
 ) -> str:
     """
-    Generates a formal, printable HTML/CSS 3D Land Title Certificate with DILRMP & ISO 19152 LADM compliance stamps.
+    Generates a formal, printable HTML/CSS 3D Land Title Certificate with ISO 19152 LADM compliance stamps.
     """
     building_name = building_data.get("building_name", "Antigravity Strata Tower")
     parcel_id = building_data.get("parcel_id", "PARCEL-DEL-2024-001")
@@ -169,8 +169,8 @@ def generate_3d_ulpin_certificate_html(
 <body>
     <div class="certificate-container">
         <div class="header">
-            <h1>🌐 Government 3D Cadastral Registry</h1>
-            <h2>Digital India Land Records Modernization Programme (DILRMP) | ISO 19152 LADM Compliant</h2>
+            <h1>🌐 3D ULPIN Cadastral Registry</h1>
+            <h2>3D Volumetric Land Administration | ISO 19152 LADM Compliant</h2>
         </div>
 
         <div class="badge-bar">

@@ -479,7 +479,7 @@ export default function MapPage() {
             floor: selectedFloor || 1,
             floor_number: selectedFloor || 1,
             ulpin: `ULPIN-DEL-${building?.building_id || '789012'}-F${String(selectedFloor || 1).padStart(2, '0')}-U101`,
-            owner: 'Ministry of Housing & Urban Affairs (Govt of India)',
+            owner: 'Registered Property Owner',
             status: 'Registered',
             use_type: 'Residential Volumetric Unit',
             area_sqm: 125.4,

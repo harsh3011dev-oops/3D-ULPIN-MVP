@@ -15,7 +15,7 @@
 
 <p align="center">
   <b>Next-Generation Volumetric Cadastral Registry & 3D Spatial Digital Twin Engine</b><br>
-  Modernizing 2D Land Records into Multi-Layer Volumetric Parcel Digital Twins under the <b>Digital India Land Records Modernization Programme (DILRMP)</b> and <b>ISO 19152 LADM</b> standards.
+  Modernizing 2D Land Records into Multi-Layer Volumetric Parcel Digital Twins aligned with <b>ISO 19152 LADM</b> and <b>OGC CityGML 3.0</b> standards.
 </p>
 
 </div>
@@ -43,7 +43,7 @@ Traditional cadastral systems worldwide rely on **2D surface parcel boundaries (
 * **Transaction Friction**: Financial institutions, municipal corporations, and citizens face ambiguity in cross-verifying vertical spatial titles.
 
 ### The 3D-ULPIN Solution
-**3D-ULPIN (Unique Land Parcel Identification Number - 3D)** expands India's standard 14-digit Bhu-Aadhaar / ULPIN into a **Volumetric Spatial Envelope** defined by geodetic coordinates, vertical elevation profiles, and discrete strata ownership units:
+**3D-ULPIN (Unique Land Parcel Identification Number - 3D)** expands traditional 2D parcel identifiers into a **Volumetric Spatial Envelope** defined by geodetic coordinates, vertical elevation profiles, and discrete strata ownership units:
 
 $$\text{ULPIN-3D} = \mathcal{H}\Big(\text{Parcel}_{2\text{D}}, Z_{\min}, Z_{\max}, \text{Floor}_{\text{idx}}, \text{Unit}_{\text{idx}}, \text{SpatialCentroid}\Big)$$
 
@@ -461,7 +461,7 @@ All routes are version-prefixed under `/api/v1` (with backward-compatible `/api`
 
 ## 🏛️ Policy & Spatial Standards Compliance
 
-* **DILRMP (Digital India Land Records Modernization Programme)**: Upgrades 2D unique parcel numbers into 3D vertical spatial rights representations.
+* **Volumetric Parcel Indexing (3D-ULPIN)**: Upgrades 2D unique parcel numbers into 3D vertical spatial rights representations.
 * **OGC CityGML 3.0 & 3D Tiles Standard**: Strict conformance to standard Level of Detail (LoD-1 block models and LoD-2 roof/facade features) for geometric interoperability.
 * **ISO 19152:2012 / LADM (Land Administration Domain Model)**: Full support for 3D Spatial Units (`LA_SpatialUnit`), volumetric boundaries, and legal strata rights.
 * **Geodetic Standard**: Native **WGS84 (EPSG:4326)** coordinates with metric projection handling (**EPSG:3857 / UTM**).
@@ -483,6 +483,14 @@ python -m pytest backend/tests/ -v
 cd frontend
 npm run build
 ```
+
+---
+
+## 📝 Documentation & Recent Updates
+
+- **Research Paper**: Updated IEEE-format research paper available in [3D_ULPIN_IEEE_Research_Paper_Updated.md](3D_ULPIN_IEEE_Research_Paper_Updated.md) and [3D_ULPIN_IEEE_Research_Paper_Updated.pdf](3D_ULPIN_IEEE_Research_Paper_Updated.pdf).
+- **Neutral Spatial Registry Branding**: Standardized 3D Land Title Certificates, UI modals, demo tour labels, and backend HTML certificate generation (`backend/services/certificate_generator.py`) to use neutral **3D ULPIN Spatial Registry** and **ISO 19152 LADM** compliance terminology.
+- **High-Rise & Landmark Pipeline**: Enhanced multi-floor volumetric processing timeouts/polling, photorealistic landmark 3D models, and live Render backend fallback routing for deployed builds.
 
 ---
 
